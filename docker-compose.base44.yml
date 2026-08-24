@@ -1,0 +1,17 @@
+# Base44 dev environment for Grace Radio Admin.
+# Single static index.html using Firebase (CDN) for auth + realtime DB.
+# nginx serves the bind-mounted source directly, so edits to index.html
+# appear on browser refresh with no rebuild.
+services:
+  web:
+    image: nginx:alpine
+    ports:
+      - "3000:80"
+    volumes:
+      - ./index.html:/usr/share/nginx/html/index.html:ro
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:80/"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+      start_period: 5s
